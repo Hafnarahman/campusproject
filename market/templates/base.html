@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}My Site{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* ================= ORANGE & WHITE THEME STYLES ================= */
+        /* Primary Orange: #FF8C00 (The vibrant theme color) */
+        /* Secondary White: #FFFFFF */
+        
+        body {
+            /* Set the entire body background to the vibrant Orange theme color */
+            background-color: #D35400 ; 
+            font-family: 'Roboto', sans-serif;
+            padding-top: 50px; /* Add padding to prevent content from touching the top */
+        }
+
+        /* Container for login, register, profile */
+        .auth-container {
+            max-width: 450px;
+            margin: 80px auto;
+            padding: 40px 35px; /* Slightly more padding */
+            /* Set the container background to pure White for high contrast */
+            background-color: #FFFFFF; 
+            border-radius: 10px; /* Less rounded for a more modern look */
+            /* Remove box shadow for a flatter design */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); 
+            /* Use the primary Orange as the accent border */
+            border-left: 6px solid  #D35400; 
+            border-top: 6px solid  #D35400;
+        }
+
+        /* Heading */
+        .auth-container h2 {
+            /* Heading text is the Primary Orange */
+            color:  #D35400; 
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 900; /* Extra bold */
+            text-transform: uppercase;
+            font-size: 32px;
+        }
+
+        /* Form input focus */
+        .form-control:focus, .form-select:focus {
+            /* Use the primary Orange for borders and shadow on focus */
+            border-color:  #D35400;
+            box-shadow: 0 0 0.5rem rgba(255, 140, 0, 0.5); 
+            outline: none;
+        }
+        
+        /* Dropdown styling (form-select) */
+        .form-select {
+            /* White background for the input fields */
+            background-color: #FFFFFF; 
+            border-color:  #D35400; /* Orange border */
+            color: #444;
+            font-weight: 500;
+        }
+
+        .form-select option {
+            background-color: #FFFFFF;
+            color: #444;
+        }
+
+        .form-select option:hover {
+            background-color: #ffe6cc;
+            color: #000;
+        }
+
+        /* Buttons (e.g., Submit/Login) */
+        .btn-auth {
+            /* Orange background, White text */
+            background-color:  #D35400; 
+            color: #fff;
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px; /* Square/slightly rounded edges */
+            font-weight: 700;
+            font-size: 18px;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-auth:hover {
+            /* Slightly darker/lighter orange on hover for a better feel */
+            background-color:  #D35400; 
+            color: #FFFFFF; /* Ensure text remains white */
+        }
+
+        /* Links below forms (e.g., "Don't have an account?") */
+        .auth-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 15px;
+        }
+
+        .auth-link a {
+            /* Link text is Primary Orange */
+            color:  #D35400; 
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .auth-link a:hover {
+            text-decoration: underline;
+            color: #FFA500; /* Slightly lighter orange on hover */
+        }
+
+        /* Labels */
+        label {
+            font-weight: 700;
+            color: #444; /* Dark gray for better readability on white background */
+        }
+
+        /* Small spacing between fields */
+        .mb-3 {
+            margin-bottom: 20px;
+        }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    {% block content %}{% endblock %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

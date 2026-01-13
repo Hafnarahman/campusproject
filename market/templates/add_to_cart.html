@@ -1,0 +1,163 @@
+{% load static %}
+
+
+<style>
+    body {
+        background: white;
+    }
+
+    .cart-container {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    .cart-title {
+        text-align: center;
+        color: #a63d00;
+        font-weight: bold;
+        margin-bottom: 25px;
+        font-size: 30px;
+    }
+
+    .cart-card {
+        display: flex;
+        align-items: center;
+        background: white;
+        border-radius: 15px;
+        padding: 15px;
+        box-shadow: 0 5px 12px rgba(204, 85, 0, 0.15);
+        border-left: 6px solid #cc5500;
+        margin-bottom: 18px;
+    }
+
+    .cart-img {
+        width: 120px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    .cart-details {
+        flex-grow: 1;
+        margin-left: 15px;
+    }
+
+    .cart-details h4 {
+        margin: 0;
+        color: #a63d00;
+        font-weight: bold;
+    }
+
+    .back-btn {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        font-size: 24px;
+        color: #333;
+        text-decoration: none;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .back-btn:hover {
+        color: #555;
+    }
+
+    .qty-box {
+        color: #cc5500;
+        font-weight: bold;
+        margin-top: 5px;
+    }
+
+    .subtotal {
+        font-weight: bold;
+        color: #a63d00;
+        margin-top: 8px;
+    }
+
+    .remove-btn {
+        background: #ffebe0;
+        border: none;
+        padding: 10px 14px;
+        border-radius: 10px;
+        color: #cc5500;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .remove-btn:hover {
+        background: #cc5500;
+        color: white;
+    }
+
+    .total-box {
+        text-align: right;
+        margin-top: 25px;
+        font-size: 22px;
+        font-weight: bold;
+        color: #cc5500;
+    }
+
+    .pay-btn {
+        display: block;
+        width: 100%;
+        background: #cc5500;
+        color: white;
+        padding: 15px;
+        border-radius: 12px;
+        margin-top: 20px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .pay-btn:hover {
+        background: #a63d00;
+    }
+</style>
+
+
+<div class="cart-container">
+
+    <a href="javascript:history.back()" class="back-btn">
+        ←
+    </a>
+
+
+    <h2 class="cart-title">🛒 Your Cart</h2>
+
+    {% if cart_items %}
+
+    {% for item in cart_items %}
+    <div class="cart-card">
+        <img src="{{ item.product.image.url }}" class="cart-img">
+
+        <div class="cart-details">
+            <h4>{{ item.product.name }}</h4>
+            <div class="qty-box">Qty: {{ item.quantity }}</div>
+            <div class="subtotal">Subtotal: ₹{{ item.subtotal }}</div>
+        </div>
+
+        <a href="{% url 'remove_cart_item' item.id %}">
+            <button class="remove-btn">✕ Remove</button>
+        </a>
+    </div>
+    {% endfor %}
+
+    <div class="total-box">
+        Total: ₹{{ total }}
+    </div>
+
+    <a href="{% url 'cart_buy' %}" class="pay-btn">Proceed to Payment</a>
+
+    {% else %}
+    <p style="text-align:center; color:#cc5500; font-size:20px; font-weight:bold;">
+        Your cart is empty.
+    </p>
+    {% endif %}
+
+</div>

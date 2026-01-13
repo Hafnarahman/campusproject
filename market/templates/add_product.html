@@ -1,0 +1,130 @@
+{% load static %}
+
+
+<style>
+
+    body {
+        background: #c44008; /* soft warm peach background */
+    }
+
+    /* Page container */
+    .product-container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 25px;
+        background: white;
+        border: 1px solid #ffb48a;
+        border-radius: 12px;
+    }
+
+    .product-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #c44008;
+        /* Brick Orange */
+        font-weight: bold;
+    }
+
+    /* Form label */
+    .product-container label {
+        font-weight: 600;
+        color: #7a3c20;
+    }
+
+    /* Inputs */
+    .product-container input,
+    .product-container textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #e0a27a;
+        border-radius: 6px;
+        margin-top: 6px;
+        background: white;
+    }
+
+    .product-container input:focus,
+    .product-container textarea:focus {
+        border-color: #c44008;
+        outline: none;
+    }
+
+    /* Buttons */
+    .btn-orange {
+        background: #c44008;
+        border: none;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 6px;
+        font-weight: bold;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.25s;
+    }
+
+    .btn-orange:hover {
+        background: #ff7a00;
+    }
+
+    .btn-cancel {
+        background: #a6a6a6;
+        color: white;
+        margin-left: 10px;
+    }
+
+    .btn-cancel:hover {
+        background: #7d7d7d;
+    }
+</style>
+
+
+<div class="product-container">
+
+    <h2>Add New Product</h2>
+
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        <!-- Non-field errors -->
+        {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+            {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+
+        <div class="mb-3">
+            {{ form.name.label_tag }}
+            {{ form.name }}
+            {% if form.name.errors %}
+            <div class="text-danger small">{{ form.name.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            {{ form.price.label_tag }}
+            {{ form.price }}
+            {% if form.price.errors %}
+            <div class="text-danger small">{{ form.price.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            {{ form.description.label_tag }}
+            {{ form.description }}
+            {% if form.description.errors %}
+            <div class="text-danger small">{{ form.description.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            {{ form.image.label_tag }}
+            {{ form.image }}
+            {% if form.image.errors %}
+            <div class="text-danger small">{{ form.image.errors }}</div>
+            {% endif %}
+        </div>
+        <div style="margin-top: 15px;">
+            <button type="submit" class="btn-orange">Add Product</button>
+            <a href="{% url 'seller_view' %}" class="btn-orange">Cancel</a>
+    </form>
+</div>
+</div>

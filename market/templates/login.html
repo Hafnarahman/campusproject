@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+
+<div class="auth-container">
+    <h2>Login</h2>
+    <form method="post" autocomplete="off">
+        {% csrf_token %}
+        <input type="text" style="display:none">
+        <input type="password" style="display:none">
+        <div class="mb-3">
+            {{ form.username }}
+        </div>
+        <div class="mb-3">
+            {{ form.password }}
+        </div>
+        <div class="mb-3">
+            <label>Select Role:</label>
+            {{ form.role }}
+        </div>
+        <button type="submit" class="btn-auth mt-2">Login</button>
+    </form>
+    <div class="auth-link">
+        <p>Don't have an account? <a href="{% url 'register_view' %}">Register here</a></p>
+        <a href="{% url 'forgot_password' %}">Forgot Password?</a>
+
+    </div>
+</div>
+{% endblock %}

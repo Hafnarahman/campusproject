@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+    /* Back button */
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin: 20px 0 0 20px;
+        padding: 8px 12px;
+        background: #c44008;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: bold;
+        transition: 0.25s;
+    }
+
+    .back-btn:hover {
+        background: #ff7a00;
+    }
+
+    .back-btn span {
+        font-size: 18px;
+        font-weight: bold;
+        line-height: 0;
+    }
+
+    .product-container {
+        max-width: 600px;
+        margin: 20px auto;
+        padding: 25px;
+        background: white;
+        border: 1px solid #ffb48a;
+        border-radius: 12px;
+    }
+
+    .product-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #c44008;
+        font-weight: bold;
+    }
+
+    .product-container label {
+        font-weight: 600;
+        color: #7a3c20;
+    }
+
+    .product-container input,
+    .product-container textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #e0a27a;
+        border-radius: 6px;
+        margin-top: 6px;
+        background: white;
+    }
+
+    .product-container textarea {
+        height: 100px;
+        resize: vertical;
+    }
+
+    .product-container input:focus,
+    .product-container textarea:focus {
+        border-color: #c44008;
+        outline: none;
+    }
+
+    .current-img-box {
+        margin-top: 10px;
+        margin-bottom: 10px;
+        padding: 10px;
+        border: 1px solid #e2c1aa;
+        background: #fff2e6;
+        border-radius: 6px;
+    }
+
+    .current-img-box img {
+        max-width: 200px;
+        border-radius: 6px;
+        border: 1px solid #d8b79a;
+        padding: 4px;
+        background: white;
+    }
+
+    .btn-orange {
+        background: #c44008;
+        border: none;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 6px;
+        font-weight: bold;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.25s;
+    }
+
+    .btn-orange:hover {
+        background: #ff7a00;
+    }
+
+    .btn-cancel {
+        background: #e0a27a;
+        color: white;
+        margin-left: 10px;
+    }
+
+    .btn-cancel:hover {
+        background: #d8b79a;
+    }
+
+    .button-group {
+        margin-top: 20px;
+    }
+
+</style>
+
+
+
+<div class="product-container">
+
+    <h2>Edit Product</h2>
+
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        <div class="mb-3">
+            {{ form.name.label_tag }}
+            {{ form.name }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.price.label_tag }}
+            {{ form.price }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.description.label_tag }}
+            {{ form.description }}
+        </div>
+
+        <div class="mb-3">
+            <label>Current Image</label>
+            <div class="current-img-box">
+                {% if object.image %}
+                    <img src="{{ object.image.url }}" alt="{{ object.name }}">
+                {% else %}
+                    <p class="text-muted">No image uploaded</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="mb-3">
+            {{ form.image.label_tag }}
+            {{ form.image }}
+            <small class="text-muted">Upload a new image to replace the current one.</small>
+        </div>
+
+        <div class="button-group">
+            <button type="submit" class="btn-orange">Save Changes</button>
+            <a href="{% url 'seller_view' %}" class="btn-orange btn-cancel">Cancel</a>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

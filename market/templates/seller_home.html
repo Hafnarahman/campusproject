@@ -1,0 +1,236 @@
+{% load static %}
+
+<style>
+    /* =================== NAVBAR ===================== */
+
+    .navbar {
+        width: 100%;
+        background: #c44008;
+        padding: 12px 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 4px solid  #D35400;
+        position: sticky;
+        top: 0;
+        z-index: 2000;
+    }
+
+    .nav-left,
+    .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .nav-logo {
+        font-size: 22px;
+        color: white;
+        font-weight: bold;
+    }
+
+    .nav-btn {
+        padding: 8px 14px;
+        background: white;
+        color: #c44008;
+        border-radius: 6px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .nav-btn:hover {
+        background: #ffe5cc;
+    }
+
+    /* =================== PAGE STYLING ===================== */
+
+    body {
+        font-family: Arial, sans-serif;
+    }
+
+    h2 {
+        text-align: center;
+        margin-top: 20px;
+        color: #c44008;
+    }
+
+    .add-btn {
+        display: inline-block;
+        margin: 20px;
+        padding: 10px 18px;
+        background:  #D35400;
+        color: white;
+        font-weight: bold;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .add-btn:hover {
+        background: #cc5500;
+    }
+
+    .product-box {
+        width: 80%;
+        margin: auto;
+        padding: 15px;
+        border: 2px solid #c44008;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        background: #fff8f3;
+    }
+
+    .product-box h3 {
+        color: #c44008;
+        margin-bottom: 5px;
+    }
+
+    .product-actions button {
+        padding: 8px 14px;
+        background:  #D35400;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        margin-right: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .product-actions button:hover {
+        background:  #D35400;
+    }
+
+    .product-box {
+    height: 320px; /* adjust as needed */
+}
+
+    .product-grid {
+        width: 90%;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .product-box {
+        background: #fff8f3;
+        /* your theme */
+        border-radius: 12px;
+        padding: 12px;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(196, 64, 8, 0.25);
+        transition: transform 0.2s ease;
+    }
+
+    .product-box:hover {
+        transform: translateY(-4px);
+    }
+
+    .product-img {
+        width: 100%;
+        height: 140px;
+        border-radius: 10px;
+        object-fit: cover;
+        margin-bottom: 10px;
+    }
+
+    .product-box {
+    background: #fff8f3;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(196, 64, 8, 0.25);
+    transition: transform 0.2s ease;
+
+    height: 330px; /* make all cards equal height */
+    display: flex;
+    flex-direction: column;
+}
+
+.product-img {
+    width: 100%;
+    height: 140px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+/* Fix title height for consistency */
+.product-name {
+    height: 40px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+/* Fix price height */
+.product-price {
+    height: 22px;
+    margin-bottom: 10px;
+}
+
+/* Button area stays at bottom ALWAYS */
+.product-actions {
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+</style>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<div class="navbar">
+
+    <div class="nav-left">
+        <div class="nav-logo">CampusKart</div>
+    </div>
+
+    <div class="nav-right">
+        <!-- Replaced Become Seller -->
+
+        <a href="{% url 'seller_view' %}" class="nav-btn">Home</a>
+        <a href="{% url 'buyer_view' %}" class="nav-btn">Buy a Product</a>
+        
+        
+        <a href="{% url 'seller_orders' %}" class="nav-btn">Orders</a>
+        <a href="{% url 'profile_view' %}" class="nav-btn">Profile</a>
+        <a href="{% url 'logout_view' %}" class="nav-btn">Logout</a>
+    </div>
+
+</div>
+
+
+
+<!-- ================= PAGE CONTENT ================= -->
+
+<h2>Your Products</h2>
+
+<a href="{% url 'add_product' %}" class="add-btn">Add New Product</a>
+
+<div class="product-grid">
+
+
+    {% for p in products %}
+    <div class="product-box">
+
+
+        <img src="{{ p.image.url }}" class="product-img">
+        <h3>{{ p.name }}</h3>
+        <p>₹ {{ p.price }}</p>
+
+        <div class="product-actions">
+            <button onclick="window.location.href='{% url "edit_product" p.pk %}'">Edit</button>
+            <button onclick="window.location.href='{% url "delete_product" p.pk %}'">Delete</button>
+        </div>
+
+
+    </div>
+
+    {% empty %}
+    <p style="text-align:center; color:gray;">You haven't added any products</p>
+    {% endfor %}
+</div>

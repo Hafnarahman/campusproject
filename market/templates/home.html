@@ -1,0 +1,394 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ================= COLOR PALETTE ================= */
+        /* Primary Orange: #FF8C00 (DarkOrange/Bright Orange) */
+        /* Secondary White: #FFFFFF */
+        /* Tertiary Accent (for button hover, subtle difference): #FFA500 */
+        
+        /* ================= GENERAL STYLES (ADJUSTED) ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+        body {
+            scroll-behavior: smooth;
+            /* Set the entire body background to the bright orange theme color */
+            background-color:  #D35400; 
+            color: #FFFFFF; /* All general text should be white */
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        button {
+            cursor: pointer;
+            border: none;
+            outline: none;
+        }
+
+        /* ================= NAVBAR (ADJUSTED) ================= */
+        .navbar {
+            width: 100%;
+            /* Navbar is now transparent orange or the main background color */
+            background-color:  #D35400; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px; /* Slightly more padding for a bolder look */
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            /* Minimal or no shadow for a flatter, modern look */
+            box-shadow: none; 
+        }
+        .navbar .logo {
+            color: #FFFFFF; /* Logo is White */
+            font-size: 28px; /* Larger logo */
+            font-weight: 900; /* Extra bold */
+            text-transform: uppercase;
+        }
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+        .navbar ul li a {
+            color: #FFFFFF;
+            font-weight: 700;
+            transition: 0.3s;
+            /* Add an outline border to links to mimic the image style */
+            padding: 5px 15px; 
+            border: 2px solid #FFFFFF;
+            border-radius: 50px; /* Pill shape for links */
+        }
+        .navbar ul li a:hover {
+            background-color: #FFFFFF; /* Orange background on hover */
+            color: #D35400; /* White text on hover */
+        }
+
+        /* ================= HERO SECTION (ADJUSTED) ================= */
+        .hero {
+            height: 100vh;
+            /* The image is removed to ensure a solid orange background */
+            background-color: #D35400; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start; /* Align content to the left */
+            color: #fff;
+            text-align: left; /* Text alignment left */
+            position: relative;
+            padding-left: 100px; /* Large left padding for impact */
+            padding-top: 50px; /* Account for fixed navbar */
+        }
+        /* Remove the overlay since the background is already solid */
+        .hero::after {
+            content: none; 
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 60%; /* Ensure text doesn't span the whole width */
+        }
+        .hero h1 {
+            /* Huge, bold, uppercase text for maximum impact */
+            font-size: 10vw; 
+            line-height: 0.9;
+            margin-bottom: 30px;
+            font-weight: 900; 
+            text-transform: uppercase;
+            text-shadow: none; /* Remove shadows for a flat look */
+        }
+        .hero button {
+            padding: 15px 40px;
+            background-color: #FFFFFF; /* White button background */
+            color:  #D35400; /* Orange text on button */
+            font-size: 20px;
+            font-weight: 900;
+            border-radius: 5px; /* Square edges */
+            transition: 0.3s;
+        }
+        .hero button:hover {
+            background-color:  #D35400; /* Slightly lighter orange on hover */
+            color: #FFFFFF; /* White text on hover */
+        }
+
+        /* ================= FEATURES SECTION (ADJUSTED) ================= */
+        .features {
+            padding: 100px 50px;
+            background-color: #FFFFFF; /* Feature section background is white */
+            text-align: center;
+            color:  #D35400; /* Text is Orange on the white background */
+        }
+        .features h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #D35400;
+            font-weight: 900;
+        }
+        .features .feature-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .feature-card {
+            background-color: #D35400; /* Card background is orange */
+            color: #fff; /* Card text is white */
+            padding: 30px 20px;
+            border-radius: 10px;
+            width: 300px;
+            transition: 0.3s;
+            box-shadow: none;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: #FFFFFF; /* Heading is white */
+            font-weight: 900;
+        }
+        
+        /* ================= NEW COMMUNITY SECTION ================= */
+        .community {
+            min-height: 70vh;
+            padding: 100px 50px;
+            background: linear-gradient( #D35400(255, 140, 0, 0.8), #D35400(255, 140, 0, 0.8)), 
+                        url('{% static 'images/community-bg.jpg' %}') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: White;
+            text-align: center;
+        }
+        .community h2 {
+            font-size: 60px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+        .community p {
+            font-size: 24px;
+            font-style: italic;
+            margin-bottom: 40px;
+            max-width: 700px;
+        }
+        .community-button {
+            padding: 18px 50px;
+            background-color: #FFFFFF; /* White button */
+            color: #D35400; /* Orange text */
+            font-size: 22px;
+            font-weight: 900;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+        .community-button:hover {
+            background-color:  #D35400;
+            color: #FFFFFF;
+        }
+
+        /* ================= FEEDBACK SECTION (ADJUSTED) ================= */
+        .feedback {
+            padding: 100px 50px;
+            background-color:  #D35400; /* Use main orange color */
+            color: #fff;
+            text-align: center;
+        }
+        .feedback h2 {
+            font-size: 36px;
+            margin-bottom: 50px;
+            font-weight: 900;
+        }
+        .feedback-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .feedback-card {
+            background-color: #FFFFFF; /* Feedback card background is white */
+            color:  #D35400; /* Feedback card text is orange */
+            padding: 25px 20px;
+            border-radius: 10px;
+            width: 300px;
+        }
+        .feedback-card p {
+            margin-bottom: 15px;
+        }
+        .stars {
+            color: #D35400; /* Orange stars */
+            font-size: 18px;
+        }
+
+        /* ================= FOOTER (ADJUSTED) ================= */
+        footer {
+            background-color: #D35400; /* Orange footer */
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            border-top: 2px solid #FFFFFF; /* White separation line */
+        }
+
+        /* ================= RESPONSIVE (ADJUSTED) ================= */
+        @media(max-width: 900px){
+            .hero {
+                padding: 100px 30px 50px 30px; /* Adjust padding for mobile */
+                align-items: center;
+                text-align: center;
+            }
+            .hero-content {
+                max-width: 100%; 
+            }
+            .hero h1 {
+                font-size: 15vw; /* Make text bigger on smaller screens */
+            }
+            .community h2 {
+                font-size: 40px;
+            }
+            .community p {
+                font-size: 18px;
+            }
+            .features .feature-cards, .feedback-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            .navbar {
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+            .navbar ul {
+                flex-direction: row; /* Keep nav links horizontal if possible */
+                gap: 15px;
+                margin-top: 10px;
+            }
+            .navbar .logo {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Campus-Ekart</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">About Us</a></li>
+            <li><a href='#community'>Community</a></li> <li><a href='{% url "login_view" %}'>Login</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>WELCOME TO CAMPUS EKART</h1>
+            <button onclick="window.location.href='{% url 'login_view' %}'">Buy/Sell Your Product</button>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <h2>About Campus Marketplace</h2>
+        <div class="feature-cards">
+            <div class="feature-card">
+                <h3>Easy Buy & Sell</h3>
+                <p>Post your products and find buyers within your campus easily.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Secure Transactions</h3>
+                <p>Safe and trusted environment for all transactions inside campus.</p>
+            </div>
+            <div class="feature-card">
+                <h3>User-Friendly Interface</h3>
+                <p>Simple, clean, and responsive design makes navigation easy.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="community" id="community">
+        <h2>COME AND JOIN OUR COMMUNITY</h2>
+        <p>"Connect with thousands of students, share tips, and build lasting campus friendships. Your next great opportunity is waiting!"</p>
+        <a href="https://chat.whatsapp.com/LA6p9gatOD0LQ6iVnhRm3C" class="community-button" target="_blank">
+            JOIN WHATSAPP GROUP
+        </a>
+    </section>
+
+    <section class="feedback" id="feedback">
+        <h2>What Our Users Say</h2>
+        <div class="feedback-cards">
+            <div class="feedback-card">
+                <p>"Amazing platform! Found buyers instantly."</p>
+                <div class="stars">★★★★★</div>
+            </div>
+            <div class="feedback-card">
+                <p>"Easy to use and very secure. Highly recommend."</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+            <div class="feedback-card">
+                <p>"Great way to sell old books and electronics in campus."</p>
+                <div class="stars">★★★★★</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; padding:50px; background-color:#fff; color:#D35400;">
+        <!-- Logo & Tagline -->
+        <div style="flex:1; min-width:250px; margin-bottom:30px;">
+            <h2 style="font-size:28px; font-weight:900;">Campus-Ekart</h2>
+            <p>buy, sell and share</p>
+            <p>&copy; 2025 Campus Marketplace LLC</p>
+        </div>
+
+        <!-- Policies -->
+        <div style="flex:1; min-width:200px; margin-bottom:30px;">
+            <h3 style="font-weight:700;">Policies</h3>
+            <ul style="list-style:none; padding:0;">
+                <li>Accessibility</li>
+                <li>Privacy Policy</li>
+                <li>Buying & Selling rules</li>
+                <li>Terms of Service</li>
+            </ul>
+        </div>
+
+        <!-- Social Media -->
+        <div style="flex:1; min-width:200px; margin-bottom:30px;">
+            <h3 style="font-weight:700;">Social Media</h3>
+            <ul style="list-style:none; padding:0;">
+                <li>LinkedIn</li>
+                <li>Twitter</li>
+                <li>Facebook</li>
+                <li>Instagram</li>
+            </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div style="flex:1; min-width:200px; margin-bottom:30px;">
+            <h3 style="font-weight:700;">Contact Us</h3>
+            <p><span>&#9993;</span> Hafna@Campus-Ekart.com</p>
+            <p><span>&#128222;</span> +91 9867453138</p>
+        </div>
+    </div>
+</footer>
+
+
+    <footer>
+        &copy; 2025 Campus Marketplace. All Rights Reserved.
+    </footer>
+    <!-- ================= FOOTER SECTION ================= -->
+
+
+</body>
+</html>

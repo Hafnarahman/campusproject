@@ -1,0 +1,151 @@
+{% load static %}
+
+<style>
+    body {
+        background-color: #D35400;
+        /* A light, soft orange/cream color */
+        /* or choose any other color, e.g., #f4f4f4 (light gray) */
+    }
+
+    .profile-container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 25px;
+        background: white;
+        border: 2px solid #ffb48a;
+        border-radius: 14px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #c44008;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .profile-pic-box {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .profile-pic-box img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 3px solid #D35400;
+    }
+
+    table {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    td {
+        padding: 10px 5px;
+        color: #7a3c20;
+        font-weight: 600;
+    }
+
+    input,
+    select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #e0a27a;
+        border-radius: 6px;
+        background: white;
+    }
+
+    input:focus,
+    select:focus {
+        outline: none;
+        border-color: #c44008;
+    }
+
+    .update-btn {
+        width: 100%;
+        background: #c44008;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .update-btn:hover {
+        background: #D35400;
+    }
+
+    p.file-upload {
+        display: none !important;
+    }
+
+    .small-back-btn {
+        display: inline-block;
+        padding: 6px 14px;
+        background: #e36b02;
+        color: #c44008;
+        border: 2px solid #ffc3a1;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 12px;
+        transition: 0.2s;
+    }
+
+    .small-back-btn:hover {
+        background: #ffd4c0;
+    }
+</style>
+
+
+
+<div class="profile-container">
+
+
+
+    <h2>{{ user.username }}'s Profile</h2>
+
+    <!-- Profile Picture -->
+    <div class="profile-pic-box">
+        {% if user.profile.profile_pic %}
+        <img src="{{ user.profile.profile_pic.url }}" alt="Profile Picture">
+        {% else %}
+        <img src="{% static 'images/default_profile.png' %}" alt="Default Pic">
+        {% endif %}
+    </div>
+
+    <!-- Profile Form -->
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <table>
+            <tr>
+                <td>Email:</td>
+                <td>{{ form.email }}</td>
+            </tr>
+
+            <tr>
+                <td>Department:</td>
+                <td>{{ form.department }}</td>
+            </tr>
+
+            <tr>
+                <td>Profile Pic:</td>
+                <td>{{ form.profile_pic }}</td>
+            </tr>
+        </table>
+
+
+        <button type="submit" class="update-btn">Update Profile</button>
+
+
+    </form>
+
+    <button onclick="window.history.back()" class="small-back-btn">← Back</button>
+
+
+</div>

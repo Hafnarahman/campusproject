@@ -1,0 +1,25 @@
+{% extends "base2.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2>Buy Now</h2>
+
+    <h3>{{ product.name }}</h3>
+    <p>Price: ₹ {{ product.price }}</p>
+
+    <form>
+        <script
+            src="https://checkout.razorpay.com/v1/checkout.js"
+            data-key="{{ razorpay_key }}"
+            data-amount="{{ order.amount }}"
+            data-currency="INR"
+            data-order_id="{{ order.id }}"
+            data-buttontext="Pay Now"
+            data-name="Campus Marketplace"
+            data-description="Product Purchase"
+        ></script>
+    </form>
+
+</div>
+{% endblock %}

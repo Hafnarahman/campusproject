@@ -1,0 +1,169 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders</title>
+<style>
+    body {
+        margin: 0; padding: 0;
+        background: white;
+        font-family: "Poppins", sans-serif;
+    }
+    .container {
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        padding: 20px;
+        flex-direction: column;
+    }
+    
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 24px;
+    color: #333;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+.back-btn:hover {
+    color: #555;
+}
+
+
+    h2 {
+        text-align: center;
+        color: #D35400;
+        margin-bottom: 20px;
+    }
+
+    .order-list {
+        width: 100%;
+        max-width: 700px;
+        margin: auto;
+    }
+
+    .order-item {
+        background: #ffffff;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+        border-left: 6px solid #D35400;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .order-item img {
+        width: 90px;
+        height: 90px;
+        object-fit: cover;
+        border-radius: 8px;
+        flex-shrink: 0;
+    }
+
+    .info {
+        flex-grow: 1;
+    }
+
+    .info p {
+        margin: 2px 0;
+        font-size: 15px;
+        color: #444;
+    }
+
+    .details-btn {
+        background: #D35400;
+        color: white;
+        border: none;
+        padding: 7px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+    .details-content {
+        display: none;
+        margin-top: 10px;
+        padding: 12px;
+        background: #fdf0e0;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+</style>
+
+<script>
+    function toggleDetails(id) {
+        const content = document.getElementById(id);
+        content.style.display = content.style.display === "block" ? "none" : "block";
+    }
+</script>
+</head>
+
+<body>
+
+<a href="javascript:history.back()" class="back-btn">
+    ←
+</a>
+
+
+<div class="container">
+    <h2>My Orders</h2>
+
+    {% if orders %}
+    <div class="order-list">
+        {% for order in orders %}
+        
+        <div class="order-item">
+            
+            {% if order.product_image %}
+            <img src="{{ order.product_image.url }}" alt="{{ order.product_name }}">
+            {% endif %}
+
+            <div class="info">
+                <p><strong>{{ order.product_name }}</strong></p>
+                <p><strong>Order ID:</strong> {{ order.order_id }}</p>
+
+                <button class="details-btn" onclick="toggleDetails('details-{{ order.id }}')">
+                    View Details
+                </button>
+
+                <div class="details-content" id="details-{{ order.id }}">
+                    <p><strong>Price:</strong> ₹{{ order.product_price }}</p>
+                    <p><strong>Date:</strong> {{ order.created_at|date:"d M Y H:i" }}</p>
+                    <p><strong>Seller:</strong> {{ order.seller.username }}</p>
+
+                    {% if order.seller.email %}
+                    <p><strong>Email:</strong> {{ order.seller.email }}</p>
+                    {% endif %}
+
+                    {% if order.is_paid %}
+                    <p><strong>Payment Status:</strong> Paid</p>
+                    {% else %}
+                    <p><strong>Payment Status:</strong> Pending</p>
+                    {% endif %}
+
+                    <p><strong>Delivery Status:</strong> Pending</p>
+                </div>
+            </div>
+
+        </div>
+
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <p style="text-align:center;color:gray;">You have no orders yet.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

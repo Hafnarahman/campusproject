@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    /* Back button */
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin: 20px 0 0 20px;
+        padding: 6px 10px;
+        background: #c44008;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: bold;
+        transition: 0.25s;
+    }
+
+    .back-btn:hover {
+        background: #ff7a00;
+    }
+
+    .delete-card {
+        max-width: 360px;
+        margin: 40px auto;
+        padding: 20px;
+        background: white;
+        border: 1px solid #ffb48a;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .delete-card h2 {
+        font-size: 20px;
+        color: #c44008;
+        font-weight: bold;
+        margin-bottom: 18px;
+    }
+
+    .delete-img {
+        width: 160px;
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid #d8b79a;
+        background: #fff7f0;
+        padding: 6px;
+        margin-bottom: 15px;
+    }
+
+    .btn-delete {
+        background: #c44008;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 6px;
+        text-decoration: none;
+        display: inline-block;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.25s;
+    }
+
+    .btn-delete:hover {
+        background: #ff7a00;
+    }
+
+    .btn-cancel {
+        background: #e0a27a;
+        color: white;
+        padding: 10px 18px;
+        margin-left: 10px;
+        border-radius: 6px;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.25s;
+    }
+
+    .btn-cancel:hover {
+        background: #d8b79a;
+    }
+</style>
+
+
+
+<div class="delete-card">
+    <h2>Delete Product?</h2>
+
+    <p><strong>{{ object.name }}</strong></p>
+
+    {% if object.image %}
+        <img src="{{ object.image.url }}" class="delete-img">
+    {% else %}
+        <p class="text-muted">No Image</p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn-delete">Delete</button>
+        <a href="{% url 'seller_view' %}" class="btn-cancel">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}

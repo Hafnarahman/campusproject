@@ -1,0 +1,101 @@
+{% load static %}
+
+<style>
+    body {
+        font-family: Arial;
+        background: white;
+    }
+
+    .navbar {
+        width: 100%;
+        background: #c44008;
+        padding: 12px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 4px solid  #c44008;
+        gap: 20px;
+    }
+
+    .nav-btn {
+        padding: 8px 14px;
+        background: white;
+        color: #c44008;
+        font-weight: bold;
+        border-radius: 6px;
+        text-decoration: none;
+    }
+
+    h2 {
+        text-align: center;
+        margin-top: 20px;
+        color: #c44008;
+    }
+
+    .order-grid {
+        width: 90%;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 18px;
+        margin-top: 25px;
+    }
+
+    .order-box {
+        background: #fff;
+        border: 2px solid #c44008;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 3px 8px rgba(196, 64, 8, 0.25);
+    }
+
+    .order-box h3 {
+        color: #c44008;
+        margin-bottom: 6px;
+    }
+
+    .order-box p {
+        margin: 5px 0;
+    }
+
+    .order-box img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+</style>
+
+<div class="navbar">
+    <div class="nav-logo" style="color:white;font-size:22px;font-weight:bold;">
+        CampusKart
+    </div>
+
+    <div style="display: flex; gap: 12px;">
+        <a href="{% url 'seller_view' %}" class="nav-btn">Home</a>
+        <a href="{% url 'seller_view' %}" class="nav-btn">My Products</a>
+        <a href="{% url 'profile_view' %}" class="nav-btn">Profile</a>
+        <a href="{% url 'logout_view' %}" class="nav-btn">Logout</a>
+    </div>
+</div>
+
+<h2>Your Orders</h2>
+
+<div class="order-grid">
+    
+{% for order in orders %}
+    <div class="order-box">
+        {% if order.product_image %}
+            <img src="{{ order.product_image.url }}" alt="{{ order.product_name }}">
+        {% endif %}
+        <h3>Order ID: {{ order.order_id }}</h3>
+        <p><strong>Product:</strong> {{ order.product_name }}</p>
+        <p><strong>Buyer:</strong> {{ order.buyer.username }}</p>
+        <p><strong>Date:</strong> {{ order.created_at|date:"M d, Y H:i" }}</p>
+    </div>
+{% empty %}
+    <p style="text-align:center;color:gray;width:100%;">No orders yet.</p>
+{% endfor %}
+
+</div>

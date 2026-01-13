@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Payment</title>
+    <style>
+        body {
+            background: white;
+            /* warm light background */
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-top: 60px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            width: 450px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-top: 10px solid #D35400;
+            /* Brick Orange */
+        }
+
+        h2 {
+            color: #D35400;
+            margin-bottom: 15px;
+            font-size: 26px;
+        }
+
+        .product-box {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin: 20px 0;
+            background: #FFF0E0;
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .product-box img {
+            width: 70px;
+            height: 70px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid #D35400;
+        }
+
+        .product-info h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #444;
+        }
+
+        .product-info p {
+            margin: 3px 0 0;
+            color: #777;
+        }
+
+        .pay-btn {
+            background: #D35400;
+            color: white;
+            padding: 12px 20px;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .pay-btn:hover {
+            background: #B74400;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <h2>Complete Your Payment</h2>
+
+            {% if product %}
+            <!-- Product Preview Section -->
+            <div class="product-box">
+                <img src="{{ product.image.url }}" alt="Product Image">
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <p>Price: ₹{{ product.price }}</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <p><strong>Total Amount:</strong> ₹{{ amount }}</p>
+
+            <!-- Razorpay Button -->
+            <button id="rzp-button1" class="pay-btn">Pay Now</button>
+
+            <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+            <script>
+                var options = {
+                    "key": "{{ razorpay_key }}",
+                    "amount": "{{ amount }}",
+                    "currency": "INR",
+                    "name": "Campus Marketplace",
+                    "description": "Order Payment",
+                    "order_id": "{{ order_id }}",
+                    handler: function (response) {
+                        window.location.href = "/payment-success/?product_id={{ product.id }}";
+                    },
+                    handler: function (response) {
+                        window.location.href = "/payment-success/?cart=true";
+                    }
+
+                };
+                var rzp1 = new Razorpay(options);
+                document.getElementById('rzp-button1').onclick = function (e) {
+                    rzp1.open();
+                    e.preventDefault();
+                }
+            </script>
+
+        </div>
+    </div>
+</body>
+
+</html>
